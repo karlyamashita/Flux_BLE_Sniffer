@@ -1,0 +1,9 @@
+[package]
+name = "flux-ble-sniffer"
+version = "0.1.10"
+edition = "2021"
+[profile.release]
+opt-level = "s"
+panic = "abort"
+lto = true
+codegen-units = 1
