@@ -27,6 +27,14 @@ The project targets the nRF52840 BLE radio platform. Use a compatible board with
 
 For development, use the Rust toolchain configured for the project, Windows for the supplied batch build script, and Python if required by the UF2 conversion workflow. A USB CDC-capable serial terminal is required to issue commands and collect reports.
 
+### Development and testing hardware
+
+The firmware was developed and tested using a **Pro Micro nRF52840** development board, an inexpensive and readily available option that can be found on [Amazon](https://www.amazon.com/s?k=Pro+Micro+nRF52840). Select a board with a compatible UF2 bootloader.
+
+The development test setup was used to sniff BLE advertising traffic and investigate connection activity between a **Phomemo D520BT thermal label printer** and an **Android phone**. The Pro Micro board connects to the host PC over USB CDC, allowing capture commands and packet reports to be exchanged through Serial Flux.
+
+This setup was used during project development; full validation of the experimental v0.1.10 revision remains pending. The firmware does not capture complete established BLE connections or decode encrypted printer data.
+
 ## Project structure
 
 ```text
@@ -52,7 +60,7 @@ From a Windows command prompt in the project directory, run:
 build.bat
 ```
 
-Use the existing build configuration and inspect the script output for errors. The expected versioned firmware image is `Flux_BLE_Sniffer_0.1.10.uf2`.
+Use the existing build configuration and inspect the script output for errors. The expected versioned firmware image is `Flux_BLE_Sniffer_0.1.10.uf2`, generated in `%USERPROFILE%\Downloads`. The build console remains open until the user presses a key, whether the build succeeds or fails.
 
 For a compatible UF2-enabled board:
 
